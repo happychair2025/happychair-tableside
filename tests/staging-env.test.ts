@@ -88,6 +88,33 @@ test('both vite configs (Vite loads .js first) run the same build guard', () => 
   }
 })
 
+
+test('Preview rejects production when attached to staging branch hostname', () => {
+  const previewHosts = [
+    'happychair-tableside-staging.vercel.app',
+    'happychair-tableside-git-staging-tableside-happychair2025s-projects.vercel.app',
+    'happychair-tableside-git-stagin-dd857d-happychair2025s-projects.vercel.app',
+  ]
+  for (const host of previewHosts) {
+    assert.match(classify(...P, host, 'preview').problem!, /Preview deployment|staging guest address/, host)
+    assert.deepEqual(classify(...ST, host, 'preview'), { target: 'staging', problem: null }, host)
+  }
+})
+
+test('Preview build refuses production values even when legacy and branch-scoped entries coexist upstream', () => {
+  // This models Vercel delivering the WRONG effective pair after variable resolution.
+  // It does not claim to test Vercel's remote precedence algorithm.
+  assert.match(buildProblem('preview', ...P)!, /Preview deployment was given the production project/)
+  assert.equal(buildProblem('preview', ...ST), null)
+  assert.match(buildProblem('preview', P[0], ST[1])!, /different projects/)
+  assert.match(buildProblem('preview', ST[0], P[1])!, /different projects/)
+})
+
+test('staging runtime refuses production pair even without a fixed staging hostname', () => {
+  assert.match(classify(...P, 'happychair-tableside-mmgjw7usa-happychair2025s-projects.vercel.app', 'preview').problem!, /Preview deployment/)
+  assert.equal(classify(...ST, 'happychair-tableside-mmgjw7usa-happychair2025s-projects.vercel.app', 'preview').problem, null)
+})
+
 test('real vite build refuses a mismatched environment (exit != 0, nothing built)', () => {
   const run = (env: Record<string, string>) => spawnSync('npx', ['vite', 'build', '--outDir', '/dev/null/never'], {
     cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', env: { PATH: process.env.PATH!, HOME: process.env.HOME!, ...env },
