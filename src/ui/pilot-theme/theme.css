@@ -1,0 +1,59 @@
+/* Happy Chair pilot theme, based on the December 15 preview. */
+:root {
+  color-scheme: light;
+  --hc-canvas: #f5f8f9;
+  --hc-card: #fff;
+  --hc-ink: #202427;
+  --hc-muted: #4f5c62;
+  --hc-line: #c6d2d6;
+  --hc-control-line: #65777f;
+  --hc-accent: #1cb1d1;
+  --hc-action-ink: #202427;
+  --hc-overdue: #8a3929;
+  --hc-font: system-ui, sans-serif;
+  --hc-card-radius: 1rem;
+  --hc-control-radius: .65rem;
+  --hc-touch-target: 44px;
+}
+
+:root[data-hc-theme="dark"] {
+  color-scheme: dark;
+  --hc-canvas: #171b1e;
+  --hc-card: #22282c;
+  --hc-ink: #f5f8f9;
+  --hc-muted: #bbc8cd;
+  --hc-line: #526269;
+  --hc-control-line: #85969e;
+  --hc-overdue: #ffae9f;
+}
+
+.hc-appearance {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--hc-ink);
+  font: 600 .875rem/1.5 var(--hc-font);
+}
+
+.hc-appearance select {
+  min-height: var(--hc-touch-target);
+  padding: .5rem .75rem;
+  border: 1px solid var(--hc-control-line);
+  border-radius: var(--hc-control-radius);
+  background: var(--hc-card);
+  color: var(--hc-ink);
+  font: inherit;
+}
+
+.hc-appearance select:focus-visible {
+  outline: 3px solid var(--hc-ink);
+  outline-offset: 3px;
+}
+
+[data-hc-surface="kitchen"] {
+  --hc-touch-target: 56px;
+}
+
+[data-hc-surface="kitchen"] .hc-appearance {
+  font-size: 18px;
+}
