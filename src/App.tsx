@@ -1394,7 +1394,7 @@ function App() {
     <>
       {/* SPLASH */}
       {showSplash && (
-        <div id="splash" style={{position:'fixed',inset:0,zIndex:9999,background:'#0d1117',display:'flex',alignItems:'center',justifyContent:'center',transition:'opacity .7s,transform .7s',...(!showSplash?{opacity:0,transform:'scale(1.08)',pointerEvents:'none' as const}:{})}}>
+        <div id="splash" style={{position:'fixed',inset:0,zIndex:9999,background:'var(--hc-canvas)',display:'flex',alignItems:'center',justifyContent:'center',transition:'opacity .7s,transform .7s',...(!showSplash?{opacity:0,transform:'scale(1.08)',pointerEvents:'none' as const}:{})}}>
           <svg width="90" height="112" viewBox="0 0 72.71 90.04" style={{animation:'logoIn .9s cubic-bezier(.34,1.2,.64,1) both'}}>
             <path fill="#22d3ee" d="M36.36,0C16.28,0,.6,16.3.01,36.36c-.64,21.77,29.31,48.22,35.31,53.29.61.52,1.48.52,2.08,0,5.96-4.98,35.31-30.65,35.31-53.31C72.71,16.27,56.43,0,36.36,0z" style={{opacity:0,animation:'fade .5s .4s forwards'}}/>
             <path fill="#fff" d="M25.11,17.28c0-1.61,1.3-2.91,2.91-2.91s2.91,1.3,2.91,2.91v12.86h13.77c1.61,0,2.91,1.3,2.91,2.91v14.3c0,1.6-1.3,2.91-2.91,2.91s-2.91-1.31-2.91-2.91v-11.4h-10.86v11.98c0,1.6-1.31,2.91-2.91,2.91s-2.91-1.31-2.91-2.91v-30.65z" style={{opacity:0,animation:'fade .4s .7s forwards'}}/>
@@ -1407,7 +1407,7 @@ function App() {
       {toast && <div className="toast">{toast}</div>}
 
       {/* APP */}
-      <div id="app" style={{opacity: appVisible ? 1 : 0, transition:'opacity .5s .15s'}}>
+      <div id="app" className={screen === 'main' ? 'guest-entry' : undefined} style={{opacity: appVisible ? 1 : 0, transition:'opacity .5s .15s'}}>
 
         {/* The restaurant is rehearsing at this table. Shown on every screen, not just the
             first, because whoever picks the phone up mid-flow has to know too. */}
@@ -1423,12 +1423,21 @@ function App() {
 
         {/* ══ MAIN ══ */}
         {screen === 'main' && (
-          <div className="card" style={{position:'relative'}}>
-            {/* Emergency icon */}
-            <div className="ci-wrap">
-              <button type="button" className="ci" onClick={() => go('urgent')} title="Urgent Help" aria-label="Urgent help" style={{background:'rgba(239,68,68,.06)',borderColor:'rgba(239,68,68,.35)'}}>
-                <span className="hand" aria-hidden="true"><HandIcon/></span>
-              </button>
+          <div className="card">
+            <div className="guest-entry-controls">
+              <label className="hc-appearance">
+                Appearance
+                <select data-hc-appearance defaultValue={document.documentElement.dataset.hcAppearance}>
+                  <option value="device">Device setting</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <div className="ci-wrap">
+                <button type="button" className="ci" onClick={() => go('urgent')} title="Urgent Help" aria-label="Urgent help">
+                  <span className="hand" aria-hidden="true"><HandIcon/></span>
+                </button>
+              </div>
             </div>
 
             {/* Venue header */}
@@ -1496,7 +1505,7 @@ function App() {
               </div>
             </div>
 
-            {submitError && <div style={{color:'#fca5a5',background:'rgba(239,68,68,.08)',border:'1px solid rgba(239,68,68,.25)',borderRadius:'8px',padding:'10px 13px',fontSize:'12px',textAlign:'center',margin:'8px 18px'}}>{submitError}</div>}
+            {submitError && <div className="guest-entry-error">{submitError}</div>}
           </div>
         )}
 

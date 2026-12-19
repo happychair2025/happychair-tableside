@@ -2,6 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './styles/app.css'
+import './ui/pilot-theme/theme.css'
+import './ui/pilot-theme/theme.js'
+import './styles/guest-entry-theme.css'
 import { ENV_PROBLEM, IS_STAGING } from './lib/supabase'
 
 const root = document.getElementById('root')!

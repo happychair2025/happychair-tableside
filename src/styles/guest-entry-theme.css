@@ -1,0 +1,78 @@
+/* Tableside adapter for the guest entry screen. */
+#app.guest-entry {
+  background: var(--hc-canvas);
+  color: var(--hc-ink);
+  font-family: var(--hc-font);
+  overflow-y: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+  --guest-success: #11634d;
+  --guest-caution: #773a04;
+}
+
+:root[data-hc-theme="dark"] #app.guest-entry {
+  --guest-success: #72d9b6;
+  --guest-caution: #ffd093;
+}
+
+#app:not(.guest-entry) { color-scheme: dark; }
+
+.guest-entry .card {
+  flex-shrink: 0;
+  width: min(calc(100% - 24px), 32rem);
+  margin-inline: auto;
+  background: var(--hc-card);
+  border-color: var(--hc-line);
+  border-radius: var(--hc-card-radius);
+  padding-top: 14px;
+}
+
+.guest-entry-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.guest-entry .ci-wrap { position: static; margin-left: auto; }
+.guest-entry .ci { background: var(--hc-card); border-color: var(--hc-overdue); color: var(--hc-overdue); }
+.guest-entry .ci svg, .guest-entry .fx svg { stroke: currentColor; }
+.guest-entry .vt { color: var(--hc-muted); }
+.guest-entry .ib:not(:has(.ib-img)) {
+  background: var(--hc-accent);
+  color: var(--hc-action-ink);
+}
+
+.guest-entry .sb {
+  background: var(--hc-canvas);
+  border-color: var(--hc-control-line);
+  border-radius: var(--hc-control-radius);
+  color: var(--hc-ink);
+}
+
+.guest-entry .sb:hover { background: var(--hc-card); }
+.guest-entry .sb svg { stroke: currentColor; }
+.guest-entry .sb-l, .guest-entry .sent-q { color: var(--hc-ink); }
+.guest-entry .sb.pending .sb-l, .guest-entry .sb.accepted .sb-l { color: currentColor; }
+
+.guest-entry .sb.pending, .guest-entry .eb, .guest-entry .fx.neu { color: var(--guest-caution); }
+.guest-entry .sb.accepted, .guest-entry .fx.pos { color: var(--guest-success); }
+.guest-entry .sb.failed, .guest-entry .fx.neg { color: var(--hc-overdue); }
+
+.guest-entry .sb .sb-st, .guest-entry .fx .fx-t { color: currentColor; }
+.guest-entry .eb svg { stroke: currentColor; }
+
+.guest-entry button:focus-visible {
+  outline: 3px solid var(--hc-ink);
+  outline-offset: 2px;
+}
+
+.guest-entry-error {
+  color: var(--hc-overdue);
+  border: 1px solid currentColor;
+  border-radius: var(--hc-control-radius);
+  padding: 10px;
+  margin-bottom: 14px;
+  text-align: center;
+}
